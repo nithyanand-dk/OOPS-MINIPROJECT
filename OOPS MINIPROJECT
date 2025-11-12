@@ -1,0 +1,103 @@
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
+
+public class FuelConsumptionCalculator extends Application {
+
+    @Override
+    public void start(Stage primaryStage) {
+        primaryStage.setTitle("Fuel Consumption Calculator");
+
+        GridPane grid = new GridPane();
+        grid.setPadding(new Insets(20));
+        grid.setHgap(10);
+        grid.setVgap(10);
+
+        // Labels
+        Label vehicleLabel = new Label("Vehicle Type:");
+        Label distanceLabel = new Label("Distance traveled (km):");
+        Label fuelLabel = new Label("Fuel consumed (liters):");
+        Label priceLabel = new Label("Fuel price per liter:");
+        Label timeLabel = new Label("Time taken (hours):");
+        Label consumptionLabel = new Label("Fuel consumption (km/l):");
+        Label costLabel = new Label("Total Fuel Cost:");
+        Label speedLabel = new Label("Average Speed (km/h):");
+
+        // Input Fields
+        ComboBox<String> vehicleBox = new ComboBox<>();
+        vehicleBox.getItems().addAll("Car", "Bike", "Bus", "Truck");
+        vehicleBox.setValue("Car");
+
+        TextField distanceField = new TextField();
+        TextField fuelField = new TextField();
+        TextField priceField = new TextField();
+        TextField timeField = new TextField();
+
+        TextField consumptionField = new TextField();
+        consumptionField.setEditable(false);
+        TextField costField = new TextField();
+        costField.setEditable(false);
+        TextField speedField = new TextField();
+        speedField.setEditable(false);
+
+        // Button
+        Button calculateButton = new Button("Calculate");
+
+        calculateButton.setOnAction(e -> {
+            try {
+                double distance = Double.parseDouble(distanceField.getText());
+                double fuel = Double.parseDouble(fuelField.getText());
+                double price = Double.parseDouble(priceField.getText());
+                double time = Double.parseDouble(timeField.getText());
+
+                if (fuel == 0) {
+                    consumptionField.setText("Fuel cannot be zero");
+                    costField.setText("-");
+                    speedField.setText("-");
+                } else {
+                    double consumption = distance / fuel;
+                    double totalCost = fuel * price;
+                    double speed = distance / time;
+
+                    consumptionField.setText(String.format("%.2f km/l", consumption));
+                    costField.setText(String.format("%.2f", totalCost));
+                    speedField.setText(String.format("%.2f km/h", speed));
+                }
+            } catch (NumberFormatException ex) {
+                consumptionField.setText("Invalid input");
+                costField.setText("-");
+                speedField.setText("-");
+            }
+        });
+
+        // Adding elements to grid
+        grid.add(vehicleLabel, 0, 0);
+        grid.add(vehicleBox, 1, 0);
+        grid.add(distanceLabel, 0, 1);
+        grid.add(distanceField, 1, 1);
+        grid.add(fuelLabel, 0, 2);
+        grid.add(fuelField, 1, 2);
+        grid.add(priceLabel, 0, 3);
+        grid.add(priceField, 1, 3);
+        grid.add(timeLabel, 0, 4);
+        grid.add(timeField, 1, 4);
+        grid.add(calculateButton, 1, 5);
+        grid.add(consumptionLabel, 0, 6);
+        grid.add(consumptionField, 1, 6);
+        grid.add(costLabel, 0, 7);
+        grid.add(costField, 1, 7);
+        grid.add(speedLabel, 0, 8);
+        grid.add(speedField, 1, 8);
+
+        Scene scene = new Scene(grid, 450, 400);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
